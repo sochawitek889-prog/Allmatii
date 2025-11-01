@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>allmati.com</title>
+  <style>
+    /* ---- reset / bazowe ---- */
+    * { box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f7;
+      color: #111;
+    }
+
+    /* ---- NAV (fixed u góry) ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: #111;     /* ciemne tło */
+      color: #fff;
+      z-index: 9999;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: .6px; }
+
+    /* menu (desktop) */
+    .menu {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .menu a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 6px;
+      border-radius: 4px;
+      transition: background .18s, color .18s;
+      font-size: 0.96rem;
+    }
+    .menu a:hover { background: rgba(255,255,255,0.06); color: #00aaff; }
+
+    /* burger button (accessible) */
+    .burger {
+      display: none; /* ukryty na desktopie */
+      width: 42px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .burger:focus { outline: 2px solid #00aaff; outline-offset: 2px; }
+
+    .burger .bar {
+      display: block;
+      width: 22px;
+      height: 3px;
+      margin: 3px 0;
+      border-radius: 3px;
+      background: #fff;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    /* mobile menu (hidden, wysuwane) */
+    @media (max-width: 768px) {
+      .menu { 
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #111;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 0;
+        transform-origin: top;
+        /* for smooth appearance */
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity .22s ease, transform .22s ease;
+      }
+      .menu.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .menu a {
+        width: 100%;
+        padding: 12px 16px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+      }
+
+      .burger { display: flex; }
+    }
+
+    /* ---- content below fixed nav ---- */
+    main { padding: calc(64px + 20px) 16px 40px; text-align: center; }
+
+    iframe {
+      width: 600px;
+      max-width: 100%;
+      height: 450px;
+      border: 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    section#kontakt {
+      margin-top: 28px;
+      padding: 28px 16px;
+      background: #fff;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* drobne responsywne poprawki */
+    @media (min-width: 769px) {
+      .menu { display:flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Allmati</div>
+
+    <!-- przycisk burger - używaj <button> dla dostępności -->
+    <button id="burger" class="burger" aria-controls="menu" aria-expanded="false" aria-label="Otwórz menu">
+      <span class="bar" style="transform-origin:center;"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <div id="menu" class="menu" role="navigation" aria-label="Główne menu">
+      <a href="#glowna">Główna</a>
+      <a href="#kontakt">Kontaktuj się z nami</a>
+    </div>
+  </nav>
+
+  <main id="glowna">
+    <h1>Witamy w warsztacie Allmati</h1>
+    <p>Znajdź nas na mapie poniżej:</p>
+
+    <!-- Twoja mapa (możesz zmienić rozmiar) -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d146.0280636039036!2d17.692529779013892!3d54.154409297566886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47020b005b64b7c9%3A0xdc8dc6728827a90f!2swarsztat%20allmati!5e0!3m2!1spl!2spl!4v1761991480650!5m2!1spl!2spl"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mapa warsztatu Allmati"></iframe>
+<h2>Dlaczego warto wybrać mnie?</h2>
+<p>Każdą naprawę wykonuję szybko, solidnie i z pełnym zaangażowaniem.</p>
+<p>Dbam o to, aby efekty mojej pracy były trwałe i spełniały oczekiwania klientów.</p>
+<p>Zaufaj doświadczeniu i rzetelności – Twoja satysfakcja jest dla mnie najważniejsza.</p>
+<p>Używam tylko sprawdzonych części i narzędzi, dzięki czemu każda naprawa jest niezawodna.</p>
+<p>Każde zlecenie traktuję indywidualnie – liczy się dla mnie jakość, nie ilość.</p>
+<p>Zadzwoń lub napisz już dziś – szybko przywrócę Twój sprzęt do pełnej sprawności!</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </main>
+  <section id="kontakt">
+    <h2>Kontaktuj się z nami</h2>
+    <p>📞 Telefon: +48 515 186 032 </p>
+    <p>📞 Telefon: +510 718 046</p>
+    <p>📧 Email: kontakt sochabud@wp.pl</p>
+    <p>🏠 Adres: ul.pogodna 30A </p>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const burger = document.getElementById('burger');
+      const menu = document.getElementById('menu');
+      const bars = burger ? burger.querySelectorAll('.bar') : [];
+
+      if (!burger || !menu) {
+        console.warn('Brakuje elementu burger lub menu w DOM.');
+        return;
+      }
+
+      function setAria(open) {
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      }
+
+      burger.addEventListener('click', function () {
+        const willOpen = !menu.classList.contains('active');
+        menu.classList.toggle('active');
+        setAria(willOpen);
+
+        // prosta animacja ikonki (zamiana na "x")
+        if (willOpen) {
+          bars[0].style.transform = 'translateY(6px) rotate(45deg)';
+          bars[1].style.opacity = '0';
+          bars[2].style.transform = 'translateY(-6px) rotate(-45deg)';
+        } else {
+          bars[0].style.transform = '';
+          bars[1].style.opacity = '';
+          bars[2].style.transform = '';
+        }
+      });
+
+      // Po kliknięciu linku w menu (na mobile) zamknij menu
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (menu.classList.contains('active')) {
+            menu.classList.remove('active');
+            setAria(false);
+            // przywróć ikonę
+            bars.forEach(b => { b.style.transform = ''; b.style.opacity = ''; });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
